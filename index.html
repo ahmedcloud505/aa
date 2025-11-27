@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AccuReport AI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+      body {
+        font-family: 'Inter', sans-serif;
+        background-color: #f1f5f9; /* Slate 100 */
+      }
+      /* Custom Print Styles for that "Paper Report" look */
+      @media print {
+        @page { size: landscape; margin: 5mm; }
+        body { background-color: white; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+        .no-print { display: none !important; }
+        .print-only { display: block !important; }
+        
+        /* Reset layout for print */
+        #root, main, .flex-col, .h-screen {
+           height: auto !important;
+           overflow: visible !important;
+           display: block !important;
+           position: static !important;
+        }
+
+        /* Ensure tables expand fully */
+        .overflow-auto, .overflow-y-auto, .overflow-hidden {
+           overflow: visible !important;
+           height: auto !important;
+        }
+
+        /* Table Styling */
+        table { width: 100% !important; border-collapse: collapse !important; font-size: 10pt !important; }
+        thead { display: table-header-group; }
+        tfoot { display: table-footer-group; }
+        tr { break-inside: avoid; page-break-inside: avoid; }
+        
+        .report-table th { 
+          background-color: #f1f5f9 !important; 
+          color: #0f172a !important; 
+          border: 1px solid #94a3b8 !important; 
+          font-weight: bold !important;
+        }
+        .report-table td { 
+          border: 1px solid #cbd5e1 !important; 
+        }
+        
+        /* Hide Shadow and borders that look bad in print */
+        .shadow-md, .shadow-xl, .shadow-sm { box-shadow: none !important; border: none !important; }
+      }
+      .scrollbar-thin::-webkit-scrollbar { width: 8px; height: 8px; }
+      .scrollbar-thin::-webkit-scrollbar-track { background: #f1f1f1; }
+      .scrollbar-thin::-webkit-scrollbar-thumb { background: #c1c1c1; border-radius: 4px; }
+      .scrollbar-thin::-webkit-scrollbar-thumb:hover { background: #a8a8a8; }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.30.0",
+    "lucide-react": "https://aistudiocdn.com/lucide-react@^0.555.0",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "react": "https://aistudiocdn.com/react@^19.2.0",
+    "recharts": "https://aistudiocdn.com/recharts@^3.5.0"
+  }
+}
+</script>
+</head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>
